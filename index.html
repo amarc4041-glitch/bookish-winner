@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline ChatBot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-container {
+      width: 400px;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    #chat-box {
+      height: 300px;
+      overflow-y: scroll;
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .user, .bot {
+      margin: 5px 0;
+    }
+
+    .user {
+      text-align: right;
+      color: blue;
+    }
+
+    .bot {
+      text-align: left;
+      color: green;
+    }
+
+    .input-box {
+      display: flex;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <h2>Offline ChatBot</h2>
+    <div id="chat-box"></div>
+    <div class="input-box">
+      <input type="text" id="user-input" placeholder="Type your message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chat-box");
+
+    // Simple chatbot rules
+    const responses = [
+      {keywords: ["hello","hi","hey"], reply: "Hello! How are you? 😎"},
+      {keywords: ["how are you"], reply: "I'm just a bot, but feeling great!"},
+      {keywords: ["your name"], reply: "I am your Offline ChatBot."},
+      {keywords: ["bye","goodbye"], reply: "Goodbye! Talk soon! 👋"},
+      {keywords: ["help"], reply: "You can type anything, and I will try to reply."}
+    ];
+
+    function getBotReply(message) {
+      message = message.toLowerCase();
+      for (let r of responses) {
+        for (let k of r.keywords) {
+          if (message.includes(k)) return r.reply;
+        }
+      }
+      // Default response
+      return "Sorry, I don't understand 😅";
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("user-input");
+      const message = input.value;
+      if (!message) return;
+
+      chatBox.innerHTML += `<div class="user">You: ${message}</div>`;
+      input.value = "";
+
+      const botReply = getBotReply(message);
+      chatBox.innerHTML += `<div class="bot">Bot: ${botReply}</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+  </html>
